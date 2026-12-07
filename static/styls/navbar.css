@@ -1,0 +1,68 @@
+.head {
+  position: fixed;
+  top: 20px;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+}
+
+.head .container3 {
+  display: grid;
+  height: 90px;
+  grid-template-columns: auto auto auto auto auto auto auto auto auto;
+  align-items: center;
+  margin: auto;
+  justify-content: center;
+  position: relative;
+  background: rgba(255, 253, 253, 0.019);
+  backdrop-filter: blur(2px) saturate(180%);
+  border-radius: 2rem;
+  box-shadow: 0 0px 20px rgb(240, 239, 239), inset 0 0px 16px rgba(255, 255, 255, 0.671);
+  padding: 0 20px;
+  max-width: 1000px;
+  transition: all 0.3s ease;
+}
+.head .container {
+  display: grid;
+  padding: 0px 19px;
+  grid-template-columns: auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.head .container4,
+.head .container5,
+.head .container6,
+.head .container7,
+.head .container8 {
+  display: grid;
+  padding: 0px 13px;
+  grid-template-columns: auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.head .search_box {
+  display: grid;
+  padding: 0px 13px;
+  grid-template-columns: auto auto;
+  align-items: center;
+  margin: auto;
+  justify-content: end;
+}
+
+.head .container9 {
+  display: grid;
+  padding: 0px 1px;
+  grid-template-columns: auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.head .container10 {
+  display: grid;
+  padding: 0px 8px;
+  grid-template-columns: auto;
+  align-items: center;
+  justify-content: end;
+}

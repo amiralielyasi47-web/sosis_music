@@ -1,0 +1,16 @@
+{% extends 'main.html' %}
+{% block content %}
+
+<form method="POST" action="{% url 'edit' music.id %}" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">save</button>
+
+</form>
+</div>
+
+
+{% endblock %}

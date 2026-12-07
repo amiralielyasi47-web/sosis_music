@@ -1,0 +1,173 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block title %}Add Music{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'styls/form_music.css' %}">
+
+<div class="add-music-page">
+
+    <div class="add-music-glow glow-1"></div>
+    <div class="add-music-glow glow-2"></div>
+
+    <div class="add-music-container">
+
+        <div class="add-music-header">
+
+            <div class="add-music-icon">
+                ♫
+            </div>
+
+            <h1>Add New Music</h1>
+
+            <p>Upload your music to GOAT Music</p>
+
+        </div>
+
+
+        <form method="POST" enctype="multipart/form-data" class="add-music-form">
+
+            {% csrf_token %}
+
+
+            <!-- MUSIC NAME -->
+
+            <div class="add-field">
+
+                <label for="music_name">
+                    Music Name
+                </label>
+
+                <input type="text" id="music_name" name="music_name" placeholder="Enter music name" autocomplete="off"
+                    required>
+
+            </div>
+
+
+            <!-- ARTIST -->
+
+            <div class="add-field">
+
+                <label for="artist">
+                    Artist
+                </label>
+
+                <input type="text" id="artist" name="artist" placeholder="Enter artist name" autocomplete="off"
+                    required>
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="add-field">
+
+                <label for="text">
+                    Description
+                </label>
+
+                <textarea id="text" name="text" placeholder="Write something about this music..." required></textarea>
+
+            </div>
+
+
+            <!-- FILES -->
+
+            <div class="add-upload-grid">
+
+
+                <!-- MUSIC -->
+
+                <div class="add-field">
+
+                    <label>
+                        Music File
+                    </label>
+
+                    <label class="add-upload-box">
+
+                        <input type="file" name="file" accept=".mp3,.wav,.ogg,audio/*" required>
+
+                        <span class="upload-icon">
+                            ♫
+                        </span>
+
+                        <span class="upload-title">
+                            Select Music
+                        </span>
+
+                        <span class="upload-subtitle">
+                            MP3 / WAV / OGG
+                        </span>
+
+                    </label>
+
+                </div>
+
+
+                <!-- IMAGE -->
+
+                <div class="add-field">
+
+                    <label>
+                        Cover Image
+                    </label>
+
+                    <label class="add-upload-box">
+
+                        <input type="file" name="image" accept="image/png,image/jpeg,image/webp" required>
+
+                        <span class="upload-icon">
+                            ▧
+                        </span>
+
+                        <span class="upload-title">
+                            Select Cover
+                        </span>
+
+                        <span class="upload-subtitle">
+                            PNG / JPG / WEBP
+                        </span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- ERRORS -->
+
+            {% if form.errors %}
+
+            <div class="add-form-errors">
+                {{ form.errors }}
+            </div>
+
+            {% endif %}
+
+
+            <!-- BUTTON -->
+
+            <button type="submit" class="add-submit-button">
+
+                <span>
+                    Upload Music
+                </span>
+
+                <span class="submit-arrow">
+                    →
+                </span>
+
+            </button>
+
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

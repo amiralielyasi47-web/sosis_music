@@ -1,0 +1,694 @@
+/* =========================================================
+   ADD MUSIC PAGE
+========================================================= */
+
+.add-music-page {
+    position: relative;
+
+    width: 100%;
+    min-height: calc(100vh - 120px);
+
+    padding: 55px 20px;
+
+    box-sizing: border-box;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+
+    color: white;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   BACKGROUND LIGHT
+========================================================= */
+
+.add-music-page::before {
+    content: "";
+
+    position: absolute;
+
+    width: 650px;
+    height: 650px;
+
+    top: -300px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.035);
+
+    filter: blur(100px);
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   REMOVE OLD GLOWS
+========================================================= */
+
+.add-music-glow {
+    display: none;
+}
+
+
+/* =========================================================
+   MAIN GLASS
+========================================================= */
+
+.add-music-container {
+    position: relative;
+
+    width: 720px;
+    max-width: 100%;
+
+    padding: 40px 42px;
+
+    box-sizing: border-box;
+
+    border-radius: 28px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.105),
+            rgba(255, 255, 255, 0.035)
+        );
+
+    border: 2px solid rgba(255, 255, 255, 0.48);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+
+        /* بیرونی Glow */
+        0 0 8px rgba(255, 255, 255, 0.45),
+
+        0 0 22px rgba(255, 255, 255, 0.28),
+
+        0 0 55px rgba(255, 255, 255, 0.13),
+
+        /* سایه */
+        0 25px 70px rgba(0, 0, 0, 0.85),
+
+        /* نور داخلی */
+        inset 0 0 18px rgba(255, 255, 255, 0.13),
+
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   TOP GLASS REFLECTION
+========================================================= */
+
+.add-music-container::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 8%;
+
+    width: 84%;
+    height: 1px;
+
+    background: rgba(255, 255, 255, 0.9);
+
+    box-shadow:
+        0 0 10px rgba(255, 255, 255, 0.8);
+
+    opacity: 0.65;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.add-music-header {
+    position: relative;
+
+    text-align: center;
+
+    margin-bottom: 32px;
+}
+
+
+/* =========================================================
+   MUSIC ICON
+========================================================= */
+
+.add-music-icon {
+    width: 60px;
+    height: 60px;
+
+    margin: 0 auto 15px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 18px;
+
+    color: white;
+
+    font-size: 29px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.20),
+            rgba(255, 255, 255, 0.055)
+        );
+
+    border: 2px solid rgba(255, 255, 255, 0.40);
+
+    box-shadow:
+
+        0 0 8px rgba(255, 255, 255, 0.4),
+
+        0 0 20px rgba(255, 255, 255, 0.18),
+
+        inset 0 0 12px rgba(255, 255, 255, 0.12);
+}
+
+
+.add-music-header h1 {
+    margin: 0;
+
+    color: white;
+
+    font-size: 29px;
+
+    font-weight: 700;
+
+    text-shadow:
+        0 0 10px rgba(255, 255, 255, 0.18);
+}
+
+
+.add-music-header p {
+    margin: 8px 0 0;
+
+    color: rgba(255, 255, 255, 0.48);
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   FIELD
+========================================================= */
+
+.add-field {
+    width: 100%;
+
+    margin-bottom: 20px;
+}
+
+
+.add-field > label:first-child {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: rgba(255, 255, 255, 0.82);
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   INPUT
+========================================================= */
+
+.add-music-form .add-field input[type="text"] {
+
+    display: block;
+
+    width: 100%;
+    height: 50px;
+
+    padding: 0 16px;
+
+    margin: 0;
+
+    box-sizing: border-box;
+
+    border: 1px solid rgba(255, 255, 255, 0.28);
+
+    border-radius: 14px;
+
+    outline: none;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.085),
+            rgba(255, 255, 255, 0.025)
+        );
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    box-shadow:
+
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+
+        inset 0 0 12px rgba(255, 255, 255, 0.025),
+
+        0 5px 15px rgba(0, 0, 0, 0.25);
+
+    transition: 0.25s ease;
+}
+
+
+/* =========================================================
+   TEXTAREA
+========================================================= */
+
+.add-music-form .add-field textarea {
+
+    display: block;
+
+    width: 100%;
+    height: 105px;
+
+    padding: 13px 16px;
+
+    margin: 0;
+
+    box-sizing: border-box;
+
+    border: 1px solid rgba(255, 255, 255, 0.28);
+
+    border-radius: 14px;
+
+    outline: none;
+
+    resize: vertical;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.085),
+            rgba(255, 255, 255, 0.025)
+        );
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    box-shadow:
+
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+
+        inset 0 0 12px rgba(255, 255, 255, 0.025),
+
+        0 5px 15px rgba(0, 0, 0, 0.25);
+
+    transition: 0.25s ease;
+}
+
+
+/* =========================================================
+   INPUT HOVER
+========================================================= */
+
+.add-music-form .add-field input[type="text"]:hover,
+.add-music-form .add-field textarea:hover {
+
+    border-color: rgba(255, 255, 255, 0.48);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.11),
+            rgba(255, 255, 255, 0.035)
+        );
+}
+
+
+/* =========================================================
+   INPUT FOCUS
+========================================================= */
+
+.add-music-form .add-field input[type="text"]:focus,
+.add-music-form .add-field textarea:focus {
+
+    border-color: rgba(255, 255, 255, 0.72);
+
+    box-shadow:
+
+        0 0 6px rgba(255, 255, 255, 0.35),
+
+        0 0 18px rgba(255, 255, 255, 0.15),
+
+        inset 0 0 15px rgba(255, 255, 255, 0.07);
+}
+
+
+/* =========================================================
+   PLACEHOLDER
+========================================================= */
+
+.add-music-form input::placeholder,
+.add-music-form textarea::placeholder {
+
+    color: rgba(255, 255, 255, 0.30);
+}
+
+
+/* =========================================================
+   UPLOAD GRID
+========================================================= */
+
+.add-upload-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 18px;
+
+    margin-bottom: 23px;
+}
+
+
+/* =========================================================
+   UPLOAD BOX
+========================================================= */
+
+.add-upload-box {
+
+    position: relative;
+
+    width: 100%;
+    height: 135px;
+
+    margin: 0;
+
+    box-sizing: border-box;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    border-radius: 18px;
+
+    border: 2px dashed rgba(255, 255, 255, 0.27);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.07),
+            rgba(255, 255, 255, 0.025)
+        );
+
+    cursor: pointer;
+
+    overflow: hidden;
+
+    box-shadow:
+
+        inset 0 0 15px rgba(255, 255, 255, 0.025),
+
+        0 5px 15px rgba(0, 0, 0, 0.3);
+
+    transition: 0.3s ease;
+}
+
+
+.add-upload-box:hover {
+
+    border-color: rgba(255, 255, 255, 0.65);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.12),
+            rgba(255, 255, 255, 0.04)
+        );
+
+    box-shadow:
+
+        0 0 8px rgba(255, 255, 255, 0.25),
+
+        0 0 20px rgba(255, 255, 255, 0.10),
+
+        inset 0 0 20px rgba(255, 255, 255, 0.05);
+}
+
+
+/* =========================================================
+   FILE INPUT
+========================================================= */
+
+.add-upload-box input[type="file"] {
+
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    opacity: 0;
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   UPLOAD ICON
+========================================================= */
+
+.upload-icon {
+
+    width: 43px;
+    height: 43px;
+
+    margin-bottom: 8px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 13px;
+
+    color: white;
+
+    font-size: 21px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.18),
+            rgba(255, 255, 255, 0.05)
+        );
+
+    border: 1px solid rgba(255, 255, 255, 0.30);
+
+    box-shadow:
+
+        0 0 10px rgba(255, 255, 255, 0.18),
+
+        inset 0 0 10px rgba(255, 255, 255, 0.08);
+}
+
+
+.upload-title {
+
+    color: rgba(255, 255, 255, 0.80);
+
+    font-size: 13px;
+
+    font-weight: 500;
+}
+
+
+.upload-subtitle {
+
+    margin-top: 5px;
+
+    color: rgba(255, 255, 255, 0.32);
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   SUBMIT BUTTON
+========================================================= */
+
+.add-submit-button {
+
+    width: 100%;
+    height: 53px;
+
+    padding: 0 20px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 12px;
+
+    border-radius: 15px;
+
+    border: 2px solid rgba(255, 255, 255, 0.38);
+
+    outline: none;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.17),
+            rgba(255, 255, 255, 0.055)
+        );
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+
+        0 0 8px rgba(255, 255, 255, 0.30),
+
+        0 0 20px rgba(255, 255, 255, 0.12),
+
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+
+        inset 0 0 15px rgba(255, 255, 255, 0.05);
+
+    transition: 0.3s ease;
+}
+
+
+.add-submit-button:hover {
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.24),
+            rgba(255, 255, 255, 0.08)
+        );
+
+    border-color: rgba(255, 255, 255, 0.70);
+
+    box-shadow:
+
+        0 0 10px rgba(255, 255, 255, 0.50),
+
+        0 0 30px rgba(255, 255, 255, 0.20),
+
+        inset 0 0 18px rgba(255, 255, 255, 0.08);
+
+    transform: translateY(-2px);
+}
+
+
+.add-submit-button:active {
+
+    transform: translateY(0);
+}
+
+
+.submit-arrow {
+
+    font-size: 19px;
+
+    transition: 0.25s ease;
+}
+
+
+.add-submit-button:hover .submit-arrow {
+
+    transform: translateX(5px);
+}
+
+
+/* =========================================================
+   ERRORS
+========================================================= */
+
+.add-form-errors {
+
+    padding: 12px 15px;
+
+    margin-bottom: 18px;
+
+    border-radius: 12px;
+
+    color: #ff8c9f;
+
+    background: rgba(255, 255, 255, 0.04);
+
+    border: 1px solid rgba(255, 120, 140, 0.35);
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 650px) {
+
+    .add-music-page {
+
+        padding: 30px 12px;
+    }
+
+    .add-music-container {
+
+        padding: 28px 20px;
+
+        border-radius: 24px;
+    }
+
+    .add-music-header h1 {
+
+        font-size: 25px;
+    }
+
+    .add-upload-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .add-upload-box {
+
+        height: 120px;
+    }
+}

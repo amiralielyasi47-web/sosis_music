@@ -1,0 +1,310 @@
+.login-page {
+    width: 100%;
+    min-height: calc(100vh - 120px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    box-sizing: border-box;
+    position: relative;
+    color: white;
+}
+
+.login-container {
+    position: relative;
+    width: 420px;
+    max-width: 100%;
+    padding: 45px 40px;
+    box-sizing: border-box;
+    border-radius: 35px;
+    background: rgba(25, 25, 25, 0.65);
+    border: 2px solid rgba(210, 210, 210, 0.55);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    box-shadow:
+        0 0 12px rgba(255, 255, 255, 0.45),
+        0 0 30px rgba(255, 255, 255, 0.18),
+        inset 0 0 20px rgba(255, 255, 255, 0.08);
+    z-index: 1;
+}
+
+.login-glow {
+    position: absolute;
+    inset: -3px;
+    border-radius: 35px;
+    pointer-events: none;
+    box-shadow:
+        0 0 20px rgba(255, 255, 255, 0.12),
+        0 0 45px rgba(255, 255, 255, 0.08);
+    z-index: -1;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.login-header h1 {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    color: #e8e8e8;
+    text-shadow:
+        0 0 5px white,
+        0 0 15px rgba(255, 255, 255, 0.5);
+    margin: 0;
+}
+
+.login-header p {
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: #999;
+    margin-top: 12px;
+}
+
+.header-line {
+    width: 100px;
+    height: 2px;
+    margin: 22px auto 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #fff,
+        transparent
+    );
+    box-shadow: 0 0 10px white;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.input-group label {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #bdbdbd;
+    padding-left: 5px;
+}
+
+.input-group input {
+    width: 100%;
+    height: 55px;
+    box-sizing: border-box;
+    padding: 0 18px;
+    border-radius: 17px;
+    outline: none;
+    border: 2px solid rgba(190, 190, 190, 0.4);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    font-size: 14px;
+    box-shadow:
+        inset 0 0 12px rgba(255, 255, 255, 0.12),
+        0 0 8px rgba(255, 255, 255, 0.08);
+    transition: 0.3s ease;
+}
+
+.input-group input::placeholder {
+    color: #777;
+}
+
+.input-group input:focus {
+    border-color: #eeeeee;
+    box-shadow:
+        0 0 10px rgba(255, 255, 255, 0.4),
+        inset 0 0 15px rgba(255, 255, 255, 0.15);
+}
+
+.login-button {
+    width: 100%;
+    height: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    border-radius: 16px;
+    border: 2px solid rgba(230, 230, 230, 0.65);
+    background: linear-gradient(
+        145deg,
+        #555,
+        #202020,
+        #111
+    );
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow:
+        0 0 10px rgba(255, 255, 255, 0.2),
+        inset 0 2px 5px rgba(255, 255, 255, 0.2),
+        inset 0 -3px 5px rgba(0, 0, 0, 0.8);
+    transition: 0.3s ease;
+}
+
+.login-button:hover {
+    background: linear-gradient(
+        145deg,
+        #777,
+        #333,
+        #181818
+    );
+    border-color: white;
+    box-shadow:
+        0 0 15px rgba(255, 255, 255, 0.65),
+        0 0 30px rgba(255, 255, 255, 0.2),
+        inset 0 0 10px rgba(255, 255, 255, 0.2);
+    transform: translateY(-3px);
+}
+
+.login-button:active {
+    transform: translateY(1px);
+}
+
+.login-error {
+    padding: 13px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 13px;
+    color: #ff7777;
+    background: rgba(120, 0, 0, 0.15);
+    border: 1px solid rgba(255, 100, 100, 0.4);
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.1);
+}
+
+.login-footer {
+    margin-top: 35px;
+    text-align: center;
+}
+
+.login-footer span {
+    font-size: 13px;
+    letter-spacing: 5px;
+    color: #aaa;
+    font-weight: bold;
+}
+
+.footer-line {
+    width: 70%;
+    height: 1px;
+    margin: 15px auto;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #888,
+        transparent
+    );
+}
+
+.login-footer p {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #666;
+}
+
+.welcome-box {
+    text-align: center;
+}
+.logout-button {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 90px;
+    height: 43px;
+    border-radius: 13px;
+    border: 2px solid rgba(220, 220, 220, 0.6);
+    background: linear-gradient(145deg, #555, #222, #111);
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow:
+        0 0 10px rgba(255, 255, 255, 0.35),
+        inset 0 2px 5px rgba(255, 255, 255, 0.2);
+    transition: 0.3s ease;
+    z-index: 1000;
+}
+
+.logout-button:hover {
+    border-color: white;
+    box-shadow:
+        0 0 15px rgba(255, 255, 255, 0.7),
+        0 0 30px rgba(255, 255, 255, 0.2);
+    transform: translateY(-3px);
+}
+
+.user-icon {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    border: 2px solid #aaa;
+    background: linear-gradient(145deg, #555, #111);
+    box-shadow:
+        0 0 15px rgba(255, 255, 255, 0.5),
+        inset 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+.user-icon span {
+    font-size: 40px;
+    color: white;
+}
+
+.welcome-box h1 {
+    font-size: 28px;
+    letter-spacing: 5px;
+    text-shadow: 0 0 12px white;
+}
+
+.welcome-box h2 {
+    font-size: 22px;
+    color: #ccc;
+}
+
+.welcome-box p {
+    color: #888;
+    font-size: 13px;
+    margin: 25px 0;
+}
+
+.welcome-box .login-button {
+    margin-top: 25px;
+}
+
+@media (max-width: 600px) {
+
+    .login-page {
+        padding: 35px 15px;
+    }
+
+    .login-container {
+        padding: 35px 25px;
+        border-radius: 25px;
+    }
+
+    .login-header h1 {
+        font-size: 25px;
+    }
+
+    .input-group input {
+        height: 50px;
+    }
+
+    .login-button {
+        height: 50px;
+    }
+
+}

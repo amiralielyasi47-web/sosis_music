@@ -1,0 +1,93 @@
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'styls/navbar.css' %}" />
+<link rel="stylesheet" href="{% static 'styls/glases_button_styel.css' %}" />
+<link rel="stylesheet" href="{% static 'styls/entry-style.css'%}" />
+<div class="head">
+  <div class="container3">
+    <div class="container">
+      <div class="item1">
+        <img src="{% static 'images/logoo.png' %}" alt="logo" width="180" height="67" />
+      </div>
+    </div>
+
+    <div class="container4">
+      <div class="item3">
+        <div class="button-wrap">
+          <button class="glass-button" onclick="window.location.href='/account/login/'">
+            <span><img src="{% static 'icons/icons8-man-96.png' %}" alt="home" width="40" height="40" /></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="container5">
+      <div class="item4">
+        <div class="button-wrap">
+          <button>
+            <span><img src="{% static 'icons/icons8-playlist-100.png' %}" alt="profile" width="40" height="40" /></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="container6">
+      <div class="item5">
+        <div class="button-wrap">
+          <button onclick="window.location.href='/'">
+            <span><img src="{% static 'icons/icons8-home-96.png' %}" alt="headset" width="40" height="40" /></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="container7">
+      <div class="item6">
+        <div class="button-wrap">
+          <button>
+            <span><img src="{% static 'icons/icons8-downloads-100.png' %}" alt="info" width="40" height="40" /></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="container8">
+      <div class="item7">
+         <div class="button-wrap">
+          <button onclick="window.location.href='/about-us/'">
+            <span><img src="{% static 'icons/icons8-info-100.png' %}" alt="weather" width="40" height="40" /></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+<div class="search_box">
+      <div class="container9">
+        <div id="input" class="glass">
+<form action="{% url 'play_list' %}" method="get">          <input
+        class="form-control me-2"
+        type="search"
+        name="q"
+        placeholder="Search for music"
+        style="color: aliceblue; font-size: 20px;"
+    >
+        </div>
+      </div>
+      <div class="container10">
+        <div class="item7">
+          <div class="button-wrap">
+           <button type="submit">
+        <span>
+            <img
+                src="{% static 'icons/icons8-search-1600.png' %}"
+                alt="search"
+                width="40"
+                height="40"
+            >
+        </span>
+    </button>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+  </div>
+</div>
+
+{% block content %}{% endblock %}

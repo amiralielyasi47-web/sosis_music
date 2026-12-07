@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    {% load static %}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}GOAT Music{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'styls/main.css' %}" />
+    <link rel="stylesheet" href="{% static 'styls/glases_button_styel.css' %}" />
+    <link href="{static 'images/icon1.png'}" rel="shortcut icon" />
+  </head>
+  <body>
+    {% block content %} {% endblock %}
+    
+  </body>
+</html>

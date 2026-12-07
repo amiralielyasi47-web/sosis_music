@@ -1,0 +1,15 @@
+{% extends 'main.html' %}
+{% block content %}
+
+
+<h2>are you sure for delete this item</h2>
+
+<h3>{{ music.title }}</h3>
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit">yes</button>
+    <a href="/" style="color: aliceblue;">no</a>
+</form>
+
+{% endblock %}

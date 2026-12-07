@@ -1,0 +1,40 @@
+body {
+  display: grid;
+  font-family: sans-serif;
+  align-items: center;
+}
+input {
+  display: grid;
+  border: none;
+  background: none;
+
+  padding: 20px 10px;
+}
+input:focus {
+  outline: none;
+}
+
+.glass {
+  position: relative;
+  display: grid;
+  align-items: center;
+  border-radius: 20px;
+  color: #ffffff;
+  border: none;
+  width: 300px;
+  background: rgba(42, 42, 42, 0.047);
+  backdrop-filter: blur(2px);
+  --shadow-color: 0deg 0% 64%;
+  --shadow-elevation-high: 0.5px 1px 1.1px hsl(var(--shadow-color) / 0.28);
+  --inner-light:
+    inset 0 -60px 20px -50px #ffffff00, inset 0 0px 3px 0px #ffffff3b,
+    inset 0 -20px 10px -15px #ffffff5c, inset 7px 13px 10px -10px #ffffffa8;
+  --inner-shadow:
+    inset -20px 5px 10px -20px #ffffff, inset 40px 50px 7px 55px #00000021;
+  --external-light:
+    -5px 10px 0px -0px #ffffff00, -5px 10px 30px -10px #ff000000;
+  --default:
+    var(--external-light), var(--shadow-elevation-high), var(--inner-light),
+    var(--inner-shadow);
+  box-shadow: var(--default);
+}

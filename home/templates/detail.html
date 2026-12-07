@@ -1,0 +1,536 @@
+```django
+{% extends 'main.html' %}
+{% load static %}
+
+{% block title %}
+{{ music.music_name }} - GOAT Music
+{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'styls/detail.css' %}">
+<div class="head">{% include 'navbar.html' %}</div>
+
+
+<div class="detail-page">
+
+    <!-- ================= BACKGROUND GLOW ================= -->
+
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+
+
+    <div class="detail-container">
+
+
+        <!-- ================================================= -->
+        <!--                    MUSIC PLAYER                    -->
+        <!-- ================================================= -->
+
+        <div class="music-info">
+
+
+            <!-- ================= COVER ================= -->
+
+            <div class="cover-wrapper">
+
+                {% if music.image %}
+
+                <img src="{{ music.image.url }}" alt="{{ music.music_name }}" class="detail-cover">
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- ================= TITLE ================= -->
+
+            <div class="music-title">
+
+                <h1>
+                    {{ music.music_name }}
+                </h1>
+
+                <p>
+                    {{ music.artist }}
+                </p>
+
+            </div>
+
+
+            <!-- ================= AUDIO ================= -->
+
+            <audio id="audio-player" preload="metadata">
+
+                <source src="{{ music.file.url }}" type="audio/mpeg">
+
+                Your browser does not support the audio element.
+
+            </audio>
+
+
+            <!-- ================= PROGRESS ================= -->
+
+            <div class="progress-section">
+
+
+                <span id="current-time">
+                    0:00
+                </span>
+
+
+                <input type="range" id="progress-bar" min="0" max="0" value="0" step="0.01">
+
+
+                <span id="duration">
+                    0:00
+                </span>
+
+
+            </div>
+
+
+            <!-- ================= CONTROLS ================= -->
+
+            <div class="player-controls">
+
+
+                <!-- PREVIOUS -->
+
+                <button class="control-btn" id="prev-btn" type="button">
+
+                    <span>
+                        ⏮
+                    </span>
+
+                </button>
+
+
+                <!-- PLAY / PAUSE -->
+
+                <button class="play-btn" id="play-btn" type="button">
+
+                    <span id="play-icon">
+                        ▶
+                    </span>
+
+                </button>
+
+
+                <!-- NEXT -->
+
+                <button class="control-btn" id="next-btn" type="button">
+
+                    <span>
+                        ⏭
+                    </span>
+
+                </button>
+
+
+            </div>
+
+
+            <!-- ================= VOLUME ================= -->
+
+            <div class="volume-section">
+
+
+
+
+
+                <input type="range" id="volume" min="0" max="1" step="0.01" value="1">
+
+
+            </div>
+
+
+        </div>
+        <div class="lyrics-container">
+            <div class="lyrics-header">
+                <span class="lyrics-line"></span>
+                <h2>
+                    Lyrics
+                </h2>
+
+
+                <span class="lyrics-line"></span>
+
+
+            </div>
+
+
+            <!-- ================= LYRICS TEXT ================= -->
+
+            <div class="lyrics">
+
+
+                {% if music.text %}
+
+                {{ music.text|linebreaks }}
+
+                {% else %}
+
+                <p class="no-lyrics">
+                    Lyrics not available
+                </p>
+
+                {% endif %}
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- ========================================================= -->
+<!--                         JAVASCRIPT                        -->
+<!-- ========================================================= -->
+
+<script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+
+        /* ===================================================== */
+        /*                     ELEMENTS                          */
+        /* ===================================================== */
+
+
+        const audio =
+            document.getElementById("audio-player");
+
+
+        const playBtn =
+            document.getElementById("play-btn");
+
+
+        const playIcon =
+            document.getElementById("play-icon");
+
+
+        const progressBar =
+            document.getElementById("progress-bar");
+
+
+        const currentTime =
+            document.getElementById("current-time");
+
+
+        const duration =
+            document.getElementById("duration");
+
+
+        const volume =
+            document.getElementById("volume");
+
+
+
+        /* ===================================================== */
+        /*                  SAFETY CHECK                         */
+        /* ===================================================== */
+
+
+        if (!audio) {
+            return;
+        }
+
+
+        /* ===================================================== */
+        /*                  PLAY / PAUSE                         */
+        /* ===================================================== */
+
+
+        playBtn.addEventListener("click", function () {
+
+
+            if (audio.paused) {
+
+
+                audio.play()
+                    .then(function () {
+
+                        playIcon.textContent = "Ⅱ";
+
+                    })
+                    .catch(function (error) {
+
+                        console.log(
+                            "Audio play error:",
+                            error
+                        );
+
+                    });
+
+
+            } else {
+
+
+                audio.pause();
+
+                playIcon.textContent = "▶";
+
+
+            }
+
+
+        });
+
+
+
+        /* ===================================================== */
+        /*                  AUDIO PLAY                           */
+        /* ===================================================== */
+
+
+        audio.addEventListener("play", function () {
+
+            playIcon.textContent = "Ⅱ";
+
+        });
+
+
+
+        /* ===================================================== */
+        /*                  AUDIO PAUSE                          */
+        /* ===================================================== */
+
+
+        audio.addEventListener("pause", function () {
+
+            playIcon.textContent = "▶";
+
+        });
+
+
+
+        /* ===================================================== */
+        /*                AUDIO METADATA                         */
+        /* ===================================================== */
+
+
+        audio.addEventListener(
+            "loadedmetadata",
+            function () {
+
+
+                if (
+                    !Number.isFinite(audio.duration)
+                ) {
+                    return;
+                }
+
+
+                /*
+                 * Set progress bar
+                 * according to music duration
+                 */
+
+                progressBar.min = 0;
+
+                progressBar.max =
+                    audio.duration;
+
+                progressBar.value = 0;
+
+
+                /*
+                 * Show total duration
+                 */
+
+                duration.textContent =
+                    formatTime(audio.duration);
+
+
+            }
+        );
+
+
+
+        /* ===================================================== */
+        /*                    PROGRESS                           */
+        /* ===================================================== */
+
+
+        audio.addEventListener(
+            "timeupdate",
+            function () {
+
+
+                if (
+                    !Number.isFinite(audio.duration)
+                ) {
+                    return;
+                }
+
+
+                /*
+                 * Update slider
+                 */
+
+                progressBar.value =
+                    audio.currentTime;
+
+
+                /*
+                 * Update current time
+                 */
+
+                currentTime.textContent =
+                    formatTime(
+                        audio.currentTime
+                    );
+
+
+            }
+        );
+
+
+
+        /* ===================================================== */
+        /*                SEEK MUSIC                             */
+        /* ===================================================== */
+
+
+        progressBar.addEventListener(
+            "input",
+            function () {
+
+
+                const newTime =
+                    Number(progressBar.value);
+
+
+                if (
+                    !Number.isFinite(newTime)
+                ) {
+                    return;
+                }
+
+
+                /*
+                 * Change music position
+                 */
+
+                audio.currentTime =
+                    newTime;
+
+
+                /*
+                 * Immediately update
+                 * displayed time
+                 */
+
+                currentTime.textContent =
+                    formatTime(newTime);
+
+
+            }
+        );
+
+
+
+        /* ===================================================== */
+        /*                     VOLUME                            */
+        /* ===================================================== */
+
+
+        volume.addEventListener(
+            "input",
+            function () {
+
+
+                const volumeValue =
+                    Number(volume.value);
+
+
+                if (
+                    !Number.isFinite(volumeValue)
+                ) {
+                    return;
+                }
+
+
+                audio.volume =
+                    volumeValue;
+
+
+            }
+        );
+
+
+
+        /* ===================================================== */
+        /*                  MUSIC ENDED                          */
+        /* ===================================================== */
+
+
+        audio.addEventListener(
+            "ended",
+            function () {
+
+
+                playIcon.textContent =
+                    "▶";
+
+
+                progressBar.value =
+                    0;
+
+
+                currentTime.textContent =
+                    "0:00";
+
+
+            }
+        );
+
+
+
+        /* ===================================================== */
+        /*                  TIME FORMAT                          */
+        /* ===================================================== */
+
+
+        function formatTime(seconds) {
+
+
+            if (
+                !Number.isFinite(seconds) ||
+                seconds < 0
+            ) {
+
+                return "0:00";
+
+            }
+
+
+            const minutes =
+                Math.floor(seconds / 60);
+
+
+            const secs =
+                Math.floor(seconds % 60)
+                    .toString()
+                    .padStart(2, "0");
+
+
+            return `${minutes}:${secs}`;
+
+
+        }
+
+
+    });
+
+</script>
+
+{% endblock %}
