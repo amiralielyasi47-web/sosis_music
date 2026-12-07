@@ -20,7 +20,7 @@
 }
 .music-list {
   display: grid;
-  grid-template-columns: repeat(9, 1fr); /* ۸ ستون مساوی */
+  grid-template-columns: repeat(5, 1fr); /* ۸ ستون مساوی */
   justify-items: center;
   align-items: center;
   gap: 40px; /* فاصله بین کارت‌ها (اختیاری) */
