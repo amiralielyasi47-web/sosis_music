@@ -28,7 +28,7 @@ SECRET_KEY = 'django-insecure-$kmgpht3#^4y9h*8z*0=noju--723o_7lct&q9*p4&bo++@zqe
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['sosis-music.onrender.com','127.0.0.1','localhost']
 
 
 # Application definition
