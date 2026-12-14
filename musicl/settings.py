@@ -148,3 +148,29 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+import os
+
+STORAGES = {
+    "default": {
+        "BACKEND": "storages.backends.s3.S3Storage",
+        "OPTIONS": {
+            "access_key": os.environ.get("IIu_pjDp-a4LrNQgEZq_"),
+            "secret_key": os.environ.get("mSPWJ39j9CteEWb2TVuAsBgv_IsE5EFC6W3A0uQz"),
+            "bucket_name": "music-storage",
+
+            "endpoint_url": os.environ.get("https://s3.ir-west1.sakoostorage.ir"),
+            "region_name": os.environ.get("ir-west1"),
+
+            "signature_version": "s3v4",
+            "addressing_style": "path",
+
+            "default_acl": None,
+            "querystring_auth": True,
+            "file_overwrite": False,
+        },
+    },
+
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
