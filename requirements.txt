@@ -5,3 +5,4 @@ Pillow==12.1.0
 whitenoise
 gunicorn
 boto3
+django-storages
