@@ -1,17 +1,47 @@
 {% extends 'main.html' %}
+{% load static %}
+
+{% block title %}Sign Up - GOAT MUSIC{% endblock %}
+
 {% block content %}
-<div class="register-container">
-    <h2>Create Account</h2>
-    <form method="POST">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">
-            Sign Up
-        </button>
-    </form>
-    <p>
-        Already have an account?
-        <a href="{% url 'login' %}">Login</a>
-    </p>
+
+<link rel="stylesheet" href="{% static 'styls/sign-up.css' %}">
+
+<div class="signup-page">
+
+    <div class="signup-container">
+
+        <div class="signup-header">
+            <h1>GOAT MUSIC</h1>
+            <p>CREATE YOUR ACCOUNT</p>
+            <div class="signup-line"></div>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="signup-fields">
+                {{ form.as_p }}
+            </div>
+
+            <button type="submit" class="signup-button">
+                SIGN UP
+            </button>
+        </form>
+
+        <div class="signup-login">
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </div>
+
+        <div class="signup-footer">
+            <h4>G O A T &nbsp; M U S I C</h4>
+            <div></div>
+            <p>WHERE MUSIC NEVER ENDS</p>
+        </div>
+
+    </div>
+
 </div>
+
 {% endblock %}
