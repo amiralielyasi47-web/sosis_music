@@ -24,10 +24,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-$kmgpht3#^4y9h*8z*0=noju--723o_7lct&q9*p4&bo++@zqe'
-
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY")
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = ['sosis-music.onrender.com','127.0.0.1','localhost']
 
@@ -148,28 +147,22 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
-import os
-
 STORAGES = {
     "default": {
         "BACKEND": "storages.backends.s3.S3Storage",
         "OPTIONS": {
-            "access_key": os.environ.get("IIu_pjDp-a4LrNQgEZq_"),
-            "secret_key": os.environ.get("mSPWJ39j9CteEWb2TVuAsBgv_IsE5EFC6W3A0uQz"),
+            "access_key": os.environ.get("S3_ACCESS_KEY"),
+            "secret_key": os.environ.get("S3_SECRET_KEY"),
             "bucket_name": "music-storage",
-
-            "endpoint_url": os.environ.get("https://s3.ir-west1.sakoostorage.ir"),
-            "region_name": os.environ.get("ir-west1"),
-
+            "endpoint_url": os.environ.get("S3_ENDPOINT_URL"),
+            "region_name": os.environ.get("S3_REGION"),
             "signature_version": "s3v4",
             "addressing_style": "path",
-
             "default_acl": None,
             "querystring_auth": True,
             "file_overwrite": False,
         },
     },
-
     "staticfiles": {
         "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
     },
