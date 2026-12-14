@@ -37,7 +37,7 @@ def delete(request,id):
     return render (request,"delete.html",{"music": music})
 def edit(request,id):
     music=get_object_or_404(musics,id=id)
-    if request.method=="post":
+    if request.method=="POST":
         form = musicsForm(request.POST, request.FILES,instance=music)
         if form.is_valid:
             form.save()
