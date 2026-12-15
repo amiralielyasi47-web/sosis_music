@@ -1,0 +1,57 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block title %}Change Password | GOAT MUSIC{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'styls/change_pass.css' %}">
+
+<main class="login">
+
+    <!-- Messages -->
+    {% if messages %}
+        <ul class="login-messages" aria-live="polite">
+            {% for message in messages %}
+                <li class="{{ message.tags }}" role="status">
+                    {{ message }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <!-- Change Password Card -->
+    <section class="login">
+
+        <p class="login-eyebrow">
+            GOAT MUSIC
+        </p>
+
+        <h1>Change Password</h1>
+
+        <p class="login-description">
+            Choose a new password to keep your account secure.
+        </p>
+
+        <!-- Password Form -->
+        <form
+            class="login-form password-change-form"
+            action="{% url 'change_password' %}"
+            method="POST"
+        >
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">
+                <span>Update Password</span>
+            </button>
+
+        </form>
+
+    </section>
+
+</main>
+
+{% endblock %}
