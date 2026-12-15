@@ -5,6 +5,8 @@ from django.contrib.auth.decorators import login_required
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.contrib import messages
 from .forms import MyUserCreation
+from django.contrib.auth.forms import PasswordChangeForm
+from django.contrib.auth import update_session_auth_hash
 def sign_up(request):
     if request.method == 'POST':
         form =MyUserCreation(request.POST)
@@ -41,3 +43,14 @@ def logout_(request):
     messages.add_message(request, messages.ERROR,"your account loged out")
 
     return redirect('/')
+@login_required
+def change_pass(request):
+    form=PasswordChangeForm(user=request.user,data=request.POST)
+    if form.is_valid():
+        form.save()
+        messages.success(request,"Your password changed")
+        update_session_auth_hash(request,request.user)
+        return redirect("/")
+    else:
+        form=PasswordChangeForm(user=request.user)
+    return render(request,"change_pass.html",{"form": form})
