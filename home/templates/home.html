@@ -1,58 +1,194 @@
-{% extends 'main.html' %} {% load static %} {% block title %}Home- GOAT Music{% endblock %} {% block content %}
-<link rel="stylesheet" href="{% static 'styls/home.css' %}" />
+{% extends 'main.html' %}
+{% load static %}
 
-<div class="head">{% include 'navbar.html' %}</div>
+{% block title %}Home - GOAT Music{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'styls/home.css' %}">
+<link rel="stylesheet" href="{% static 'styls/message.css' %}">
+<link rel="stylesheet" href="{% static 'styls/hero.css' %}">
+<link rel="stylesheet" href="{% static 'styls/footer.css' %}">
+
+
+<!-- NAVBAR -->
+
+<div class="head">
+    {% include 'navbar.html' %}
+</div>
+
 
 <div class="body">
 
+
+    <!-- DJANGO MESSAGES -->
+
     {% if messages %}
         <div class="django-messages">
+
             {% for message in messages %}
+
                 <div class="django-message {{ message.tags }}">
                     {{ message }}
                 </div>
+
             {% endfor %}
+
         </div>
     {% endif %}
 
-    <div class="music-list">
-    <button type="button" onclick="window.location.href='/siman/'">
-      <span>
-        <img src="{% static 'icons/icons8-add-96.png' %}" alt="search" width="96" height="96">
-      </span>
-    </button>
-    {% for song in musics %}
 
-    <div class="music">
-      <div class="button-wrp">
-        <button>
-          <span><img src="{% static 'icons/icons8-play-100.png' %}" alt="search" width="23" height="26" /></span>
-        </button>
-      </div>
-      <a href="{% url 'detail' song.id %}" class="music-link">
-        <div class="music-item">
 
-          {% if song.image %}
-          <img src="{{ song.image.url }}" alt="{{ song.music_name }}" class="music-image" />
-          {% endif %}
-          <div class="h6_container">
-            <h6>{{ song.music_name }}</h6>
-          </div>
-          <div class="singer_name">
-            <h6>{{ song.artist }}</h6>
-          </div>
+    <!-- HERO SECTION -->
+
+    <section class="hero-section">
+
+        <div class="hero-content">
+
+            <span class="hero-label">
+                WELCOME TO
+            </span>
+
+            <h1>
+                GOAT <span>MUSIC</span>
+            </h1>
+
+            <p>
+                Discover your favorite music.
+                Feel every beat. Live every moment.
+            </p>
+
+
+            <!-- AUDIO VISUALIZER -->
+
+            <div class="audio-visualizer">
+
+                <div class="visualizer-bars">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </div>
+
+            </div>
+
+
+            <span class="hero-bottom-text">
+                MUSIC IS THE UNIVERSAL LANGUAGE
+            </span>
 
         </div>
-      </a>
-      <a href="{% url 'delete' song.id %}" style="color: aliceblue;">delete</a>
-      <a href="{% url 'edit' song.id %}" style="color: aliceblue;">edit</a>
 
+    </section>
+    <!-- NEON DIVIDER -->
+
+<div class="neon-divider"></div>
+
+
+
+
+    <!-- MUSIC LIST -->
+
+    <div class="music-list">
+
+        {% for song in musics %}
+
+        <div class="music">
+
+            <div class="button-wrp">
+
+                <button>
+                    <span>
+                        <img
+                            src="{% static 'icons/icons8-play-100.png' %}"
+                            alt="play"
+                            width="23"
+                            height="26"
+                        />
+                    </span>
+                </button>
+
+            </div>
+
+
+            <a href="{% url 'detail' song.id %}" class="music-link">
+
+                <div class="music-item">
+
+                    {% if song.image %}
+
+                    <img
+                        src="{{ song.image.url }}"
+                        alt="{{ song.music_name }}"
+                        class="music-image"
+                    />
+
+                    {% endif %}
+
+
+                    <div class="h6_container">
+
+                        <h6>
+                            {{ song.music_name }}
+                        </h6>
+
+                    </div>
+
+
+                    <div class="singer_name">
+
+                        <h6>
+                            {{ song.artist }}
+                        </h6>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+        </div>
+
+        {% endfor %}
 
     </div>
-    {% endfor %}
 
-
-  </div>
 
 </div>
+
+
+
+<!-- FOOTER -->
+
+{% include 'footer.html' %}
+
+
 {% endblock %}
