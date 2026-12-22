@@ -5,8 +5,11 @@ from django.contrib.auth.decorators import login_required
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.contrib import messages
 from .forms import MyUserCreation
+from home.views import musics
 from django.contrib.auth.forms import PasswordChangeForm
 from django.contrib.auth import update_session_auth_hash
+
+
 def sign_up(request):
     if request.method == 'POST':
         form =MyUserCreation(request.POST)
@@ -54,3 +57,8 @@ def change_pass(request):
     else:
         form=PasswordChangeForm(user=request.user)
     return render(request,"change_pass.html",{"form": form})
+@login_required(login_url="/account/login")
+def prof_view(request):
+
+  return render(request,"profile.html")
+
