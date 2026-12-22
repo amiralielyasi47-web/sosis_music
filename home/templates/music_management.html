@@ -1,0 +1,98 @@
+{% extends "main.html" %}
+{% load static %}
+
+{% block title %}Admin Panel - GOAT Music{% endblock %}
+
+{% block content %}
+
+<div class="header">
+    {% include "navbar.html" %}
+</div>
+
+<link rel="stylesheet" href="{% static 'styls/manage.css' %}">
+
+<div class="admin-page">
+
+    {% if music %}
+
+    <!-- ADD MUSIC BUTTON -->
+    <div class="add-music-wrapper">
+        <a href="/siman/" class="add-music-btn">
+            <span class="plus-icon">+</span>
+            <span>Add New Music</span>
+        </a>
+    </div>
+
+    {% endif %}
+
+    <div class="music-grid">
+
+        {% for song in music %}
+
+        <div class="music-card">
+
+            <!-- CLICKABLE MUSIC AREA -->
+            <a href="{% url 'detail' song.id %}" class="music-main">
+
+                <div class="music-cover">
+                    <img src="{{ song.image.url }}" alt="{{ song.music_name }}">
+                    <div class="cover-overlay"></div>
+                </div>
+
+                <div class="music-details">
+
+                    <h4>{{ song.music_name }}</h4>
+
+                    <h5>{{ song.artist }}</h5>
+
+                </div>
+
+            </a>
+
+            <!-- DATE -->
+            <div class="music-date-wrapper">
+                <a href="#" class="music-date">
+                    {{ song.date }}
+                </a>
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="music-actions">
+
+                <a href="{% url 'edit' song.id %}" class="edit-btn">
+                    Edit
+                </a>
+
+                <a href="{% url 'delete' song.id %}" class="delete-btn">
+                    Delete
+                </a>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <!-- EMPTY STATE -->
+        <div class="empty-message">
+
+            <div class="empty-icon">♫</div>
+
+            <h3>No Music Yet</h3>
+
+            <p>Be the first to add a music to GOAT Music!</p>
+
+            <a href="/siman/" class="add-music-btn empty-add-btn">
+                <span class="plus-icon">+</span>
+                <span>Add Your First Music</span>
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}
