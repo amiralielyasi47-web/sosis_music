@@ -10,6 +10,10 @@ urlpatterns = [
     path('detail/<int:id>/',detail, name='detail'),
     path('delete/<int:id>/',delete, name='delete'),
     path('edit/<int:id>/',edit, name='edit'),
+    path("sosis/",music_mangement,name="sosis"),
+
+    path("403_error/",error_403,name="403-error"),
+
 
 
 ] + static(settings.MEDIA_URL,document_root=settings.MEDIA_ROOT)
