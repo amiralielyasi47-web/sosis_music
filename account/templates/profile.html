@@ -1,0 +1,437 @@
+{% extends "main.html" %}
+{% load static %}
+
+{% block title %}My Profile - GOAT Music{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'styls/profile.css' %}">
+<link rel="stylesheet" href="{% static 'styls/message.css' %}">
+
+<div class="profile-page">
+
+    {% if messages %}
+        <div class="django-messages">
+            {% for message in messages %}
+                <div class="django-message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- TOP BAR -->
+
+    <div class="profile-topbar">
+
+        <a href="/" class="back-home">
+            ← HOME
+        </a>
+
+        <button class="profile-logout"
+                onclick="window.location.href='/account/logout/'">
+            LOG OUT
+        </button>
+
+    </div>
+
+
+    <!-- PROFILE HEADER -->
+
+    <section class="profile-hero">
+
+        <div class="profile-avatar">
+            <span>
+                <img src="{% static 'icons/icons8-man-96.png' %}"
+                     alt="account"
+                     width="70"
+                     height="70">
+            </span>
+        </div>
+
+        <div class="profile-welcome">
+
+            <h1>{{ user.username }}</h1>
+
+            <p>
+                Welcome to your personal music space.
+            </p>
+
+            <div class="profile-status">
+                <span class="status-dot"></span>
+                ACTIVE MEMBER
+            </div>
+
+        </div>
+
+        {% if request.user.is_superuser %}
+
+            <a href="{% url 'sosis' %}" class="admin-panel-button">
+                <span class="admin-icon">⚙</span>
+                <span>ADMIN PANEL</span>
+                <span class="admin-arrow">↗</span>
+            </a>
+
+        {% endif %}
+
+
+    </section>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="profile-content">
+
+
+        <!-- PERSONAL INFORMATION -->
+
+        <section class="profile-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-subtitle">
+                        YOUR ACCOUNT
+                    </span>
+
+                    <h2>Personal Information</h2>
+                </div>
+
+                <span class="section-icon">◈</span>
+
+            </div>
+
+
+            <div class="information-grid">
+
+                <div class="info-card">
+
+                    <span class="info-icon">
+                        <img src="{% static 'icons/icons8-man-96.png' %}"
+                             alt="account"
+                             width="30"
+                             height="30">
+                    </span>
+
+                    <div>
+                        <span class="info-title">
+                            USERNAME
+                        </span>
+
+                        <h3>{{ user.username }}</h3>
+                    </div>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <span class="info-icon">✉</span>
+
+                    <div>
+                        <span class="info-title">
+                            EMAIL ADDRESS
+                        </span>
+
+                        <h3>
+                            {{ user.email|default:"Not added yet" }}
+                        </h3>
+                    </div>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <span class="info-icon">◷</span>
+
+                    <div>
+                        <span class="info-title">
+                            MEMBER SINCE
+                        </span>
+
+                        <h3>
+                            {{ user.date_joined|date:"M d, Y" }}
+                        </h3>
+                    </div>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <span class="info-icon">✦</span>
+
+                    <div>
+                        <span class="info-title">
+                            ACCOUNT STATUS
+                        </span>
+
+                        <h3>Active</h3>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MUSIC STATISTICS -->
+
+        <section class="profile-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-subtitle">
+                        YOUR MUSIC WORLD
+                    </span>
+
+                    <h2>Music Statistics</h2>
+                </div>
+
+                <span class="section-icon">♫</span>
+
+            </div>
+
+
+            <div class="statistics-grid">
+
+                <div class="stat-card">
+
+                    <span class="stat-icon">♡</span>
+
+                    <h3>--</h3>
+
+                    <p>Liked Songs</p>
+
+                    <span class="coming-soon">
+                        COMING SOON
+                    </span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span class="stat-icon">▤</span>
+
+                    <h3>--</h3>
+
+                    <p>My Playlists</p>
+
+                    <span class="coming-soon">
+                        COMING SOON
+                    </span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span class="stat-icon">◷</span>
+
+                    <h3>--</h3>
+
+                    <p>Listening Hours</p>
+
+                    <span class="coming-soon">
+                        COMING SOON
+                    </span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span class="stat-icon">♫</span>
+
+                    <h3>--</h3>
+
+                    <p>Played Songs</p>
+
+                    <span class="coming-soon">
+                        COMING SOON
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MUSIC COLLECTION -->
+
+        <section class="profile-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-subtitle">
+                        YOUR COLLECTION
+                    </span>
+
+                    <h2>My Music</h2>
+                </div>
+
+                <span class="section-icon">♬</span>
+
+            </div>
+
+
+            <div class="music-features">
+
+
+                <div class="feature-card">
+
+                    <div class="feature-top">
+                        <span class="feature-icon">♡</span>
+                        <span class="feature-tag">01</span>
+                    </div>
+
+                    <h3>Liked Songs</h3>
+
+                    <p>
+                        All your favorite tracks in one place.
+                    </p>
+
+                    <span class="feature-disabled">
+                        COMING SOON
+                    </span>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-top">
+                        <span class="feature-icon">▤</span>
+                        <span class="feature-tag">02</span>
+                    </div>
+
+                    <h3>My Playlists</h3>
+
+                    <p>
+                        Your personal music collections.
+                    </p>
+
+                    <span class="feature-disabled">
+                        COMING SOON
+                    </span>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-top">
+                        <span class="feature-icon">◷</span>
+                        <span class="feature-tag">03</span>
+                    </div>
+
+                    <h3>Recently Played</h3>
+
+                    <p>
+                        Discover the songs you listened to recently.
+                    </p>
+
+                    <span class="feature-disabled">
+                        COMING SOON
+                    </span>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-top">
+                        <span class="feature-icon">♫</span>
+                        <span class="feature-tag">04</span>
+                    </div>
+
+                    <h3>Listening History</h3>
+
+                    <p>
+                        Explore your complete listening history.
+                    </p>
+
+                    <span class="feature-disabled">
+                        COMING SOON
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ACCOUNT SETTINGS -->
+
+        <section class="profile-section settings-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-subtitle">
+                        ACCOUNT MANAGEMENT
+                    </span>
+
+                    <h2>Account Settings</h2>
+                </div>
+
+                <span class="section-icon">⚙</span>
+
+            </div>
+
+
+            <div class="settings-card">
+
+                <div class="settings-info">
+
+                    <span class="settings-icon">🔒</span>
+
+                    <div>
+                        <h3>Password & Security</h3>
+
+                        <p>
+                            Manage your account password.
+                        </p>
+                    </div>
+
+                </div>
+
+                <a href="{% url 'change_password' %}"
+                   class="settings-button">
+
+                    CHANGE PASSWORD →
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer class="profile-footer">
+
+        <div class="footer-line"></div>
+
+        <h3>GOAT MUSIC</h3>
+
+        <p>
+            YOUR MUSIC. YOUR WORLD.
+        </p>
+
+    </footer>
+
+</div>
+
+{% endblock %}
