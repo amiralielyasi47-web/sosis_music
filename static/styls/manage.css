@@ -1,0 +1,520 @@
+/* ADMIN PAGE */
+
+.admin-page {
+    width: 90%;
+    max-width: 1200px;
+    margin: 150px auto 60px;
+    color: white;
+}
+
+/* ADD MUSIC BUTTON */
+
+.add-music-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 25px;
+}
+
+.add-music-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 12px 22px;
+
+    color: white;
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+
+    background: rgba(255, 255, 255, 0.09);
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 14px;
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 0 10px rgba(255, 255, 255, 0.08),
+        inset 0 1px 3px rgba(255, 255, 255, 0.12);
+
+    transition: all 0.3s ease;
+}
+
+.plus-icon {
+    font-size: 23px;
+    font-weight: 300;
+    line-height: 1;
+}
+
+.add-music-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+
+    border-color: rgba(255, 255, 255, 0.7);
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 12px rgba(255, 255, 255, 0.2),
+        0 0 25px rgba(255, 255, 255, 0.12);
+}
+
+/* HEADER */
+
+.admin-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.admin-label {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 12px;
+    letter-spacing: 5px;
+    font-weight: bold;
+}
+
+.admin-header h1 {
+    font-size: 38px;
+    margin: 12px 0;
+    font-weight: 800;
+    color: white;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+}
+
+.admin-header p {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 14px;
+}
+
+/* MUSIC LIST */
+
+.music-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+/* MUSIC CARD */
+
+.music-card {
+    position: relative;
+
+    width: 100%;
+    min-height: 105px;
+    padding: 12px 18px;
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr) 180px auto;
+
+    align-items: center;
+    gap: 15px;
+
+    background: rgba(25, 25, 25, 0.78);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 18px;
+
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    box-shadow:
+        0 0 5px rgba(255, 255, 255, 0.12),
+        0 0 12px rgba(255, 255, 255, 0.08),
+        0 0 25px rgba(255, 255, 255, 0.035),
+        inset 0 1px 2px rgba(255, 255, 255, 0.16);
+
+    transition: all 0.35s ease;
+}
+
+.music-card:hover {
+    transform: translateY(-3px);
+
+    background: rgba(38, 38, 38, 0.86);
+
+    border-color: rgba(255, 255, 255, 0.65);
+
+    box-shadow:
+        0 0 8px rgba(255, 255, 255, 0.25),
+        0 0 18px rgba(255, 255, 255, 0.17),
+        0 0 35px rgba(255, 255, 255, 0.09),
+        0 12px 30px rgba(0, 0, 0, 0.3),
+        inset 0 1px 4px rgba(255, 255, 255, 0.2);
+}
+
+/* CLICKABLE MAIN AREA */
+
+.music-main {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    min-width: 0;
+    height: 100%;
+
+    color: white;
+    text-decoration: none;
+
+    border-radius: 12px;
+    padding: 3px;
+
+    transition: 0.3s;
+}
+
+.music-main:hover {
+    background: rgba(255, 255, 255, 0.035);
+}
+
+/* COVER */
+
+.music-cover {
+    width: 78px;
+    height: 78px;
+    flex-shrink: 0;
+
+    position: relative;
+    overflow: hidden;
+
+    border-radius: 13px;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    box-shadow:
+        0 0 8px rgba(255, 255, 255, 0.08),
+        inset 0 0 8px rgba(255, 255, 255, 0.08);
+}
+
+.music-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    transition: transform 0.4s ease;
+}
+
+.music-card:hover .music-cover img {
+    transform: scale(1.08);
+}
+
+.cover-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.25), transparent);
+
+    pointer-events: none;
+}
+
+/* DETAILS */
+
+.music-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.music-details h4 {
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.music-details h5 {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 13px;
+    font-weight: 400;
+    margin: 0;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* DATE */
+
+.music-date-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+}
+
+.music-date {
+    color: rgba(255, 255, 255, 0.75);
+
+    font-size: 12px;
+    text-decoration: none;
+    white-space: nowrap;
+
+    padding: 9px 15px;
+
+    background: rgba(255, 255, 255, 0.055);
+
+    border: 1px solid rgba(255, 255, 255, 0.13);
+
+    border-radius: 20px;
+
+    transition: 0.3s;
+}
+
+.music-date:hover {
+    background: rgba(255, 255, 255, 0.13);
+    color: white;
+}
+
+/* ACTIONS */
+
+.music-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.music-actions a {
+    min-width: 75px;
+    padding: 9px 14px;
+
+    text-align: center;
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    border-radius: 11px;
+
+    transition: all 0.3s ease;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* EDIT */
+
+.edit-btn {
+    color: rgba(255, 255, 255, 0.9);
+
+    background: rgba(255, 255, 255, 0.09);
+
+    border: 1px solid rgba(255, 255, 255, 0.22);
+
+    box-shadow:
+        0 0 8px rgba(255, 255, 255, 0.05),
+        inset 0 1px 2px rgba(255, 255, 255, 0.1);
+}
+
+.edit-btn:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.19);
+
+    border-color: rgba(255, 255, 255, 0.65);
+
+    box-shadow:
+        0 0 10px rgba(255, 255, 255, 0.2),
+        0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+/* DELETE */
+
+.delete-btn {
+    color: rgba(255, 255, 255, 0.85);
+
+    background: rgba(255, 255, 255, 0.035);
+
+    border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.delete-btn:hover {
+    color: white;
+
+    background: rgba(255, 70, 70, 0.13);
+
+    border-color: rgba(255, 100, 100, 0.65);
+
+    box-shadow:
+        0 0 10px rgba(255, 255, 255, 0.12),
+        0 0 20px rgba(255, 100, 100, 0.12);
+}
+
+/* EMPTY STATE */
+
+.empty-message {
+    width: 100%;
+    min-height: 280px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 45px 20px;
+
+    background: rgba(25, 25, 25, 0.75);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 22px;
+
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    box-shadow:
+        0 0 12px rgba(255, 255, 255, 0.06),
+        inset 0 1px 3px rgba(255, 255, 255, 0.08);
+
+    text-align: center;
+    color: white;
+}
+
+.empty-icon {
+    font-size: 55px;
+    color: rgba(255, 255, 255, 0.7);
+
+    margin-bottom: 15px;
+
+    text-shadow:
+        0 0 12px rgba(255, 255, 255, 0.3),
+        0 0 25px rgba(255, 255, 255, 0.15);
+}
+
+.empty-message h3 {
+    font-size: 23px;
+    font-weight: 800;
+    color: white;
+
+    margin: 0 0 12px;
+}
+
+.empty-message p {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.55);
+
+    margin: 0 0 25px;
+}
+
+.empty-add-btn {
+    min-width: 190px;
+}
+
+.empty-add-btn:hover {
+    transform: translateY(-4px);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .admin-page {
+        width: 92%;
+        margin-top: 125px;
+    }
+
+    .admin-header h1 {
+        font-size: 30px;
+    }
+
+    .add-music-wrapper {
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+
+    .add-music-btn {
+        width: 100%;
+        padding: 13px;
+    }
+
+    .music-card {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .music-main {
+        gap: 12px;
+    }
+
+    .music-cover {
+        width: 62px;
+        height: 62px;
+    }
+
+    .music-details h4 {
+        font-size: 14px;
+    }
+
+    .music-details h5 {
+        font-size: 12px;
+    }
+
+    .music-date-wrapper {
+        display: none;
+    }
+
+    .music-actions {
+        gap: 6px;
+    }
+
+    .music-actions a {
+        min-width: 48px;
+        padding: 8px;
+        font-size: 11px;
+    }
+
+    .empty-message {
+        min-height: 250px;
+        padding: 30px 15px;
+    }
+
+    .empty-message h3 {
+        font-size: 20px;
+    }
+
+    .empty-message p {
+        font-size: 12px;
+    }
+
+    .empty-add-btn {
+        width: auto;
+    }
+}
+
+@media (max-width: 380px) {
+    .admin-page {
+        width: 94%;
+    }
+
+    .music-card {
+        gap: 7px;
+    }
+
+    .music-cover {
+        width: 52px;
+        height: 52px;
+    }
+
+    .music-main {
+        gap: 8px;
+    }
+
+    .music-details h4 {
+        font-size: 12px;
+    }
+
+    .music-details h5 {
+        font-size: 10px;
+    }
+
+    .music-actions a {
+        min-width: 42px;
+        padding: 7px 5px;
+    }
+}
