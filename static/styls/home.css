@@ -19,11 +19,34 @@
   color: inherit;
 }
 .music-list {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr); 
-  justify-items: center;
-  align-items: center;
-  gap: 60px; 
+    width: min(1400px, 94%);
+    margin: 0 auto 80px;
+
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(170px, 100%), 1fr)
+    );
+
+    justify-items: center;
+    align-items: start;
+
+    gap: clamp(20px, 3vw, 45px);
+
+    box-sizing: border-box;
+}
+
+.music {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    min-width: 0;
 }
 .music {
   display: grid;
@@ -725,4 +748,347 @@ button:active::after {
         width: 80%;
         margin: -25px auto 50px;
     }
+}
+/* =========================
+   GLOBAL RESPONSIVE
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+.body {
+    width: 100%;
+    max-width: 100%;
+
+    margin-top: clamp(120px, 14vw, 170px);
+
+    padding-left: clamp(10px, 2vw, 30px);
+    padding-right: clamp(10px, 2vw, 30px);
+
+    overflow-x: clip;
+}
+
+/* =========================
+   HERO RESPONSIVE
+========================= */
+
+.hero-section {
+    width: min(1100px, 100%);
+
+    min-height: clamp(230px, 30vw, 310px);
+
+    margin: 0 auto clamp(65px, 8vw, 100px);
+
+    padding: 20px;
+}
+
+.hero-content {
+    width: 100%;
+    padding: clamp(20px, 4vw, 35px) 10px;
+}
+
+.hero-content h1 {
+    font-size: clamp(30px, 6vw, 65px);
+
+    letter-spacing: clamp(2px, 1vw, 8px);
+
+    overflow-wrap: anywhere;
+}
+
+.hero-content p {
+    max-width: 600px;
+
+    width: 100%;
+
+    font-size: clamp(12px, 1.5vw, 16px);
+}
+
+.hero-label {
+    font-size: clamp(9px, 1.2vw, 12px);
+
+    letter-spacing: clamp(2px, 0.7vw, 7px);
+}
+
+.hero-bottom-text {
+    max-width: 100%;
+
+    text-align: center;
+
+    font-size: clamp(7px, 1vw, 10px);
+
+    letter-spacing: clamp(1px, 0.5vw, 5px);
+}
+
+/* =========================
+   AUDIO VISUALIZER
+========================= */
+
+.audio-visualizer {
+    width: min(450px, 100%);
+
+    height: clamp(45px, 8vw, 85px);
+}
+
+.visualizer-bars {
+    gap: clamp(2px, 0.6vw, 5px);
+}
+
+.visualizer-bars span {
+    flex: 1;
+
+    max-width: 5px;
+
+    min-width: 2px;
+}
+
+/* =========================
+   NEON DIVIDER
+========================= */
+
+.neon-divider {
+    width: min(1400px, 100%);
+
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* =========================
+   MUSIC CARDS
+========================= */
+
+.music-item {
+    width: min(170px, 100%);
+
+    min-height: 220px;
+
+    height: auto;
+
+    padding: 20px 10px;
+}
+
+.music-image {
+    width: min(130px, 100%);
+
+    aspect-ratio: 1 / 1;
+
+    height: auto;
+
+    object-fit: cover;
+}
+
+.h6_container {
+    width: min(130px, 100%);
+
+    min-height: 40px;
+
+    height: auto;
+
+    overflow-wrap: anywhere;
+}
+
+.music-item h6 {
+    max-width: 100%;
+
+    font-size: clamp(12px, 1.2vw, 16px);
+}
+
+.singer_name h6 {
+    font-size: clamp(11px, 1vw, 14px);
+}
+
+/* =========================
+   IMAGES
+========================= */
+
+img {
+    max-width: 100%;
+}
+
+/* =========================
+   SMALL LAPTOP
+========================= */
+
+@media (max-width: 1024px) {
+
+    .music-list {
+        width: 96%;
+
+        gap: 30px;
+    }
+
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 768px) {
+
+    .body {
+        margin-top: 130px;
+
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .hero-section {
+        border-radius: 23px;
+
+        margin-bottom: 65px;
+    }
+
+    .music-list {
+        width: 100%;
+
+        grid-template-columns: repeat(
+            auto-fit,
+            minmax(min(150px, 100%), 1fr)
+        );
+
+        gap: 30px 15px;
+    }
+
+    .music-item {
+        border-radius: 23px;
+    }
+
+    .neon-divider {
+        width: 90%;
+
+        margin-top: -25px;
+        margin-bottom: 50px;
+    }
+
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 480px) {
+
+    .body {
+        margin-top: 115px;
+
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .hero-section {
+        width: 100%;
+
+        min-height: 240px;
+
+        padding: 10px;
+
+        border-radius: 20px;
+
+        margin-bottom: 55px;
+    }
+
+    .hero-content {
+        padding: 25px 5px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(28px, 9vw, 36px);
+
+        letter-spacing: 3px;
+    }
+
+    .hero-content p {
+        max-width: 280px;
+
+        line-height: 1.7;
+    }
+
+    .audio-visualizer {
+        width: 95%;
+
+        height: 55px;
+    }
+
+    .hero-bottom-text {
+        font-size: 7px;
+
+        letter-spacing: 2px;
+    }
+
+    .music-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 25px 10px;
+
+        width: 100%;
+    }
+
+    .music {
+        width: 100%;
+    }
+
+    .music-item {
+        width: min(160px, 100%);
+
+        min-height: 200px;
+
+        padding: 15px 8px;
+
+        gap: 10px;
+    }
+
+    .music-image {
+        width: 100px;
+
+        height: 100px;
+    }
+
+    .h6_container {
+        width: 100%;
+
+        max-width: 120px;
+    }
+
+    .music-item h6 {
+        font-size: 12px;
+    }
+
+    .singer_name h6 {
+        font-size: 11px;
+    }
+
+    .button-wrp {
+        bottom: -14px;
+    }
+
+    .neon-divider {
+        width: 85%;
+    }
+
+}
+
+/* =========================
+   VERY SMALL MOBILE
+========================= */
+
+@media (max-width: 350px) {
+
+    .music-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .music-item {
+        width: 170px;
+    }
+
+    .hero-content h1 {
+        font-size: 27px;
+
+        letter-spacing: 2px;
+    }
+
+    .hero-label {
+        letter-spacing: 3px;
+    }
+
 }
