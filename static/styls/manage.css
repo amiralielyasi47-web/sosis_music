@@ -10,10 +10,10 @@
 /* ADD MUSIC BUTTON */
 
 .add-music-wrapper {
+    margin-top: 120px;
     display: flex;
     justify-content: flex-end;
     margin-bottom: 225px;
-    margin-top: 120px;
 }
 
 .add-music-btn {
