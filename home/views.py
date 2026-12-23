@@ -48,7 +48,7 @@ def edit(request,id):
             return redirect("sosis")
     else:
        form=musicsForm(instance=music)
-    return render(request , "edit_sosis.html",{"form":form,"music":music})
+    return render(request , "edit.html",{"form":form,"music":music})
 def is_superuser(user):
     return user.is_superuser
 @login_required
