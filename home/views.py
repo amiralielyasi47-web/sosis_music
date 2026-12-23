@@ -59,6 +59,9 @@ def music_mangement(request):
     
     return render(request,"music_management.html",{'music':music})
 
+def error_403(request):
+    return render(request,"403_error.html",status=403)
+
 
 def error_403(request):
     return render(request,"403_error.html",status=403)
