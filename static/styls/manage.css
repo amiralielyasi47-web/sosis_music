@@ -10,7 +10,7 @@
 /* ADD MUSIC BUTTON */
 
 .add-music-wrapper {
-    margin-top: 120px;
+    margin-top: 120px !important;
     display: flex;
     justify-content: flex-end;
     margin-bottom: 225px;
