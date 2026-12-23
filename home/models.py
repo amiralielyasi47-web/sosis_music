@@ -7,7 +7,7 @@ class musics (models.Model):
     file = models.FileField(verbose_name='music_file', upload_to='media/musics')
     image= models.ImageField(verbose_name="images",upload_to="media/pictors")
     text= models.TextField(verbose_name="text" ,max_length=10000,default='')
-    date = models.DateTimeField(default=timezone.now)    
+    date = models.DateTimeField(auto_now_add=True)
     def __str__(self):
   
         return f"{self.artist} - {self.music_name}"
