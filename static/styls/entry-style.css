@@ -38,3 +38,10 @@ input {
     var(--inner-shadow);
   box-shadow: var(--default);
 }
+@media screen and (max-width: 900px) {
+  .glass {
+
+    height: 50px;
+  }
+
+}
