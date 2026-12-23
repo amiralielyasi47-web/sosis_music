@@ -20,17 +20,33 @@ def detail(request, id):
     return render(request, 'detail.html', {'music': music})
 @login_required(login_url="/account/login")
 def created(request):
-    if request.method == "POST":
+
+    if request.method == 'POST':
+
         form = musicsForm(request.POST, request.FILES)
 
+        print("========== UPLOAD DEBUG ==========")
+        print("POST:", request.POST)
+        print("FILES:", request.FILES)
+        print("IS VALID:", form.is_valid())
+        print("FORM ERRORS:", form.errors)
+
         if form.is_valid():
-            music = form.save()
-            print("MUSIC SAVED:", music.id)
-            return redirect("sosis")
+
+            try:
+                music = form.save()
+
+                print("SUCCESS:", music.id)
+
+                return redirect('/')
+
+            except Exception as e:
+                print("SAVE ERROR:", repr(e))
+
     else:
         form = musicsForm()
 
-    return render(request, "form_music.html", {"forms": form})
+    return render(request, 'siman.html', {'forms': form})
 @login_required(login_url="/account/login")
 def delete(request,id):
     music=get_object_or_404(musics,id=id)
