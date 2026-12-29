@@ -3,15 +3,15 @@ from .models import  musics
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.contrib.auth.decorators import user_passes_test
-
-
-
 from .forms import musicsForm
+from django.db.models import Q
+
 def play_list_h(request):
-    music = musics.objects.all().order_by('file')
+    music = musics.objects.all().order_by('music_name')
     q = request.GET.get('q', '').strip()
     if q:
-        music = music.filter(music_name__icontains=q)
+        music = music.filter(Q(artist__icontains=q)|Q(artist__icontains=q))
+
     return render(request, 'home.html', {'musics': music})
 def about_us(request):
     return render(request, 'about_us.html')
